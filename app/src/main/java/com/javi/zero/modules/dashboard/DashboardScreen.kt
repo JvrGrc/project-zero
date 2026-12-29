@@ -8,13 +8,13 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.javi.zero.core.modules.ZeroModule
+import com.javi.zero.core.modules.ModuleState
 import com.javi.zero.ui.components.ZeroCard
 import com.javi.zero.ui.components.ZeroScaffold
 import com.javi.zero.ui.components.ZeroTopBar
 
 @Composable
-fun DashboardScreen(modules: List<ZeroModule>) {
+fun DashboardScreen(modules: List<ModuleState>) {
 
     ZeroScaffold {
 
@@ -44,7 +44,7 @@ fun DashboardScreen(modules: List<ZeroModule>) {
                     modifier = Modifier.padding(vertical = 6.dp)
                 ) {
                     Text(
-                        text = module.name,
+                        text = module.module.name,
                         style = MaterialTheme.typography.titleMedium,
                         color = MaterialTheme.colorScheme.onSurface
                     )
@@ -52,7 +52,7 @@ fun DashboardScreen(modules: List<ZeroModule>) {
                     Spacer(modifier = Modifier.height(4.dp))
 
                     Text(
-                        text = module.description,
+                        text = module.module.description,
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )

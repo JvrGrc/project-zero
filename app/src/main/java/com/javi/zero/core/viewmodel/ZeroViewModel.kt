@@ -1,24 +1,17 @@
 package com.javi.zero.core.viewmodel
 
-import android.app.Application
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
-import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.javi.zero.core.modules.ModuleController
-import com.javi.zero.core.modules.ModuleManager
-import com.javi.zero.core.modules.ZeroModule
-import com.javi.zero.core.storage.ZeroDataStore
+import com.javi.zero.core.modules.ModuleState
 import kotlinx.coroutines.launch
 
-class ZeroViewModel(application: Application) : AndroidViewModel(application) {
-    private val moduleController = ModuleController(
-        ModuleManager(),
-        ZeroDataStore(application)
-    )
+class ZeroViewModel(private val moduleController: ModuleController): ViewModel() {
 
-    var modules by mutableStateOf(emptyList<ZeroModule>())
+    var modules by mutableStateOf(emptyList<ModuleState>())
         private set
 
     var currentScreen by mutableStateOf("dashboard")
@@ -36,5 +29,5 @@ class ZeroViewModel(application: Application) : AndroidViewModel(application) {
         viewModelScope.launch { moduleController.setModuleEnabled(id, enabled) }
     }
 
-    fun getEnabledModules(): List<ZeroModule> { return modules.filter { it.isEnabled } }
+    fun getEnabledModules(): List<ModuleState> { return modules.filter { it.isEnabled } }
 }

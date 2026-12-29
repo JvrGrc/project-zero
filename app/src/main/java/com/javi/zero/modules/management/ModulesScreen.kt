@@ -13,14 +13,14 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.javi.zero.core.modules.ZeroModule
+import com.javi.zero.core.modules.ModuleState
 import com.javi.zero.ui.components.ZeroCard
 import com.javi.zero.ui.components.ZeroScaffold
 import com.javi.zero.ui.components.ZeroTopBar
 
 @Composable
 fun ModulesScreen(
-    modules: List<ZeroModule>,
+    modules: List<ModuleState>,
     onModuleToggle: (String, Boolean) -> Unit
 ) {
 
@@ -44,7 +44,7 @@ fun ModulesScreen(
                         modifier = Modifier.weight(1f)
                     ) {
                         Text(
-                            text = module.name,
+                            text = module.module.name,
                             style = MaterialTheme.typography.titleMedium,
                             color = MaterialTheme.colorScheme.onSurface
                         )
@@ -52,18 +52,26 @@ fun ModulesScreen(
                         Spacer(modifier = Modifier.height(4.dp))
 
                         Text(
-                            text = module.description,
+                            text = module.module.description,
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
 
-                    Switch(
-                        checked = module.isEnabled,
-                        onCheckedChange = { enabled ->
-                            onModuleToggle(module.id, enabled)
-                        }
-                    )
+                    if (module.module.isCore) {
+                        Text(
+                            text = "CORE",
+                            style = MaterialTheme.typography.labelLarge,
+                            color = MaterialTheme.colorScheme.primary
+                        )
+                    } else {
+                        Switch(
+                            checked = module.isEnabled,
+                            onCheckedChange = { enabled ->
+                                onModuleToggle(module.module.id, enabled)
+                            }
+                        )
+                    }
                 }
             }
         }

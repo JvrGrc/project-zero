@@ -9,16 +9,12 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.lifecycle.viewmodel.compose.viewModel
 import com.javi.zero.core.viewmodel.ZeroViewModel
 import com.javi.zero.modules.dashboard.DashboardScreen
 import com.javi.zero.modules.management.ModulesScreen
 
 @Composable
-fun ZeroNavigation(
-    viewModel: ZeroViewModel = viewModel()
-) {
-
+fun ZeroNavigation(viewModel: ZeroViewModel) {
     Scaffold(
         bottomBar = {
             NavigationBar(

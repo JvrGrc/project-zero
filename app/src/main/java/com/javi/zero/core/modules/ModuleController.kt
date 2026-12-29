@@ -8,9 +8,8 @@ class ModuleController (
     private val moduleManager: ModuleManager,
     private val dataStore: ZeroDataStore
 ) {
-    val modules: Flow<List<ZeroModule>> = dataStore.enabledModules.map { enabledIds ->
+    val modules: Flow<List<ModuleState>> = dataStore.enabledModules.map { enabledIds ->
         moduleManager.updateEnabledModules(enabledIds)
-
         moduleManager.getAllModules()
     }
 

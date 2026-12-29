@@ -2,22 +2,24 @@ package com.javi.zero.core.modules
 
 import androidx.compose.runtime.mutableStateListOf
 
-class ModuleManager {
-    private val modules = mutableStateListOf<ZeroModule>().apply {
-        addAll(ModuleRegistry.getAvailableModules())
+class ModuleManager(availableModules: List<ZeroModule>) {
+    private val modules = mutableStateListOf<ModuleState>().apply {
+        addAll(availableModules.map { module ->
+            ModuleState(module = module, isEnabled = module.isCore)
+        })
     }
 
-    fun getAllModules(): List<ZeroModule> { return modules }
+    fun getAllModules(): List<ModuleState> { return modules }
 
-    fun getEnabledModules(): List<ZeroModule> { return modules.filter { it.isEnabled } }
+    fun getEnabledModules(): List<ModuleState> { return modules.filter { it.isEnabled } }
 
     fun setModuleEnabled(id: String, enabled: Boolean) {
-        val index = modules.indexOfFirst { it.id == id }
+        val index = modules.indexOfFirst { it.module.id == id }
 
         if (index != -1) {
             val module = modules[index]
 
-            if (module.isCore && !enabled) return
+            if (module.module.isCore && !enabled) return
 
             modules[index] = module.copy(isEnabled = enabled)
         }
@@ -26,8 +28,8 @@ class ModuleManager {
     fun updateEnabledModules(enabledIds: Set<String>) {
         modules.forEach { module ->
             setModuleEnabled(
-                module.id,
-                module.isCore || module.id in enabledIds
+                id = module.module.id,
+                enabled = module.module.isCore || module.module.id in enabledIds
             )
         }
     }
