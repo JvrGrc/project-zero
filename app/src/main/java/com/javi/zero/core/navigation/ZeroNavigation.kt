@@ -10,11 +10,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import com.javi.zero.core.viewmodel.ZeroViewModel
-import com.javi.zero.modules.dashboard.DashboardScreen
+import com.javi.zero.modules.ModuleRegistry
 import com.javi.zero.modules.management.ModulesScreen
 
 @Composable
 fun ZeroNavigation(viewModel: ZeroViewModel) {
+    val screenProviders = ModuleRegistry.getScreenProviders()
+
     Scaffold(
         bottomBar = {
             NavigationBar(
@@ -48,21 +50,28 @@ fun ZeroNavigation(viewModel: ZeroViewModel) {
         Box(
             modifier = Modifier.padding(innerPadding)
         ) {
-            when (viewModel.currentScreen) {
-
-                "dashboard" -> {
-                    DashboardScreen(
-                        modules = viewModel.getEnabledModules()
-                    )
+            if (viewModel.currentScreen == "modules") {
+                ModulesScreen(
+                    modules = viewModel.modules,
+                    onModuleToggle = { id , enabled ->
+                        viewModel.toggleModule(id, enabled)
+                    }
+                )
+            } else {
+                val provider = screenProviders.firstOrNull{ screen ->
+                    screen.id == viewModel.currentScreen
                 }
 
-                "modules" -> {
-                    ModulesScreen(
-                        modules = viewModel.modules,
-                        onModuleToggle = { id, enabled ->
-                            viewModel.toggleModule(id, enabled)
-                        }
+                val moduleState = viewModel.modules.firstOrNull {
+                    it.module.id == viewModel.currentScreen
+                }
+
+                if (provider != null && moduleState?.isEnabled == true && moduleState.isActive) {
+                    provider.Content(
+                        modules = viewModel.modules.filter { it.isEnabled && it.isActive }
                     )
+                } else {
+                    Text("La pantalla solicitada no está disponible")
                 }
             }
         }
