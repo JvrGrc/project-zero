@@ -17,21 +17,28 @@ import com.javi.zero.modules.management.ModulesScreen
 fun ZeroNavigation(viewModel: ZeroViewModel) {
     val screenProviders = ModuleRegistry.getScreenProviders()
 
+    val navigationItems = screenProviders.filter { provider ->
+        viewModel.modules.any { moduleState ->
+            moduleState.module.id == provider.id && moduleState.isEnabled && moduleState.isActive
+        }
+    }.mapNotNull { provider -> provider.navigationItem }
+
     Scaffold(
         bottomBar = {
             NavigationBar(
                 containerColor = Color(0xFF1C2333)
             ) {
-                NavigationBarItem(
-                    selected = viewModel.currentScreen == "dashboard",
-                    onClick = {
-                        viewModel.navigateTo("dashboard")
-                    },
-                    icon = {
-                        Icon(Icons.Default.Home, contentDescription = "Dashboard")
-                    },
-                    label = { Text("Dashboard") }
-                )
+                navigationItems.forEach { item ->
+                    NavigationBarItem(
+                        selected = viewModel.currentScreen == item.route,
+                        onClick = { viewModel.navigateTo(item.route) },
+                        icon = { Icon(
+                            imageVector = item.icon,
+                            contentDescription = item.label
+                        ) },
+                        label = { Text(item.label) }
+                    )
+                }
 
                 NavigationBarItem(
                     selected = viewModel.currentScreen == "modules",
