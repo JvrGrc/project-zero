@@ -19,19 +19,17 @@ class ZeroDataStore( private val context: Context ) {
 
     val enabledModules: Flow<Set<String>> =
         context.dataStore.data.map { preferences ->
-            preferences[ENABLED_MODULES] ?: setOf("dashboard")
+            preferences[ENABLED_MODULES] ?: emptySet()
         }
 
     suspend fun setModuleEnabled(
         moduleId: String,
         enabled: Boolean
     ) {
-        if (moduleId == "dashboard" && !enabled) return
-
         context.dataStore.edit { preferences ->
 
             val currentModules =
-                preferences[ENABLED_MODULES] ?: setOf("dashboard")
+                preferences[ENABLED_MODULES] ?: emptySet()
 
             preferences[ENABLED_MODULES] =
                 if (enabled) {

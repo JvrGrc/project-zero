@@ -11,4 +11,7 @@ interface ZeroModule {
         get() = "general"
     val isCore: Boolean
         get() = false
+
+    suspend fun onEnable() {}
+    suspend fun onDisable() {}
 }
