@@ -4,18 +4,18 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Apps
-import androidx.compose.material.icons.filled.Home
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import com.javi.zero.core.viewmodel.ZeroViewModel
-import com.javi.zero.modules.ModuleRegistry
 import com.javi.zero.modules.management.ModulesScreen
 
 @Composable
 fun ZeroNavigation(viewModel: ZeroViewModel) {
-    val screenProviders = ModuleRegistry.getScreenProviders()
+    val screenProviders = viewModel.modules.mapNotNull {
+        state -> state.module as? ModuleScreenProvider
+    }
 
     val navigationItems = screenProviders.filter { provider ->
         viewModel.modules.any { moduleState ->
