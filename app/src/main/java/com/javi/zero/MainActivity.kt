@@ -19,7 +19,7 @@ class MainActivity : ComponentActivity() {
 
         setContent {
             ZeroTheme {
-                val appContainer = remember { ZeroAppContainer(applicationContext) }
+                val appContainer = (application as ZeroApplication).appContainer
 
                 val factory = remember { ZeroViewModelFactory(appContainer.moduleController) }
 
